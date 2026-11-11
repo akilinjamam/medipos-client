@@ -1,0 +1,36 @@
+name: Deploy React Vite App to VPS
+
+on:
+  push:
+    branches: [ "main" ] # Update if your default branch is master
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies & Build
+        run: |
+          npm ci
+          npm run build
+        env:
+          VITE_API_URL: https://server.mediposbd.com
+
+      - name: Copy build files to VPS via SSH
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          source: "dist/*"
+          target: "/var/www/wwwroot/medipos-client"
+          strip_components: 1
