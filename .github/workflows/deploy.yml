@@ -21,7 +21,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: 22
           source: "."
-          target: "/www/www/mdps-c" # Or target your /www/wwwroot/medipos-dashbord path directly
+          target: "/www/wwwroot/medipos-client" # Or target your /www/wwwroot/medipos-dashbord path directly
 
       - name: Build and Deploy via Docker Compose SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -30,7 +30,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           script: |
-            cd /www/www/mdps-c
+            cd /www/wwwroot/medipos-client
 
             echo "Rebuilding and restarting frontend container..."
             docker compose down

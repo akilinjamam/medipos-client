@@ -9,5 +9,5 @@ services:
         - VITE_API_URL=https://server.mediposbd.com  # <--- Replace with your actual production API URL
     container_name: mdps-c
     ports:
-      - "3003:80"
+      - "3012:80"
     restart: unless-stopped
