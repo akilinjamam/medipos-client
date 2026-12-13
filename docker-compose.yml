@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - VITE_API_URL=https://server.mediposbd.com  # <--- Replace with your actual production API URL
+        - VITE_API_URL=https://server.mediposbd.com  # <--- Replace with your actual production API URL NOW
     container_name: mdps-c
     ports:
       - "3012:80"
